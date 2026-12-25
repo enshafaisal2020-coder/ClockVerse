@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClockVerse - Your Time, Your Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- CLOCKVERSE LOADING SCREEN -->
+
+<div id="loader">
+    <div class="loader-content">
+        <div class="loader-clock">◷</div>
+        <h1>ClockVerse</h1>
+        <p>Your Time, Your Space.</p>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+        <span>Loading your time...</span>
+    </div>
+</div>
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h1>◷ ClockVerse</h1>
+                <p>Your Time, Your Space.</p>
+            </div>
+
+            <nav>
+                <button class="nav-btn active" data-page="home">🏠 Home</button>
+
+                <button class="nav-btn" data-page="alarm">🔔 Alarm</button>
+
+                <button class="nav-btn" data-page="timer">⌛ Timer</button>
+
+                <button class="nav-btn" data-page="stopwatch">⏱ Stopwatch</button>
+
+                <button class="nav-btn" data-page="worldclock">🌍 World Clock</button>
+
+                <button class="nav-btn" data-page="calendar">📅 Calendar</button>
+
+                <button class="nav-btn" data-page="settings">⚙️ Settings</button>
+
+                <button class="nav-btn" data-page="about">♡ About Us</button>
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div id="todayDate"></div>
+
+                <button id="themeToggle">🌙</button>
+
+            </header>
+
+
+            <!-- Home Page -->
+            <section class="page active" id="home">
+
+                <div class="clock-card">
+
+                    <h2 id="greeting">Good Evening! ✨</h2>
+
+                    <div class="clock">
+
+                        <span id="hours">00</span> :
+
+                        <span id="minutes">00</span> :
+
+                        <span id="seconds">00</span>
+
+                        <span id="ampm">AM</span>
+
+                    </div>
+
+                    <div class="date-display" id="fullDate"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Alarm Page -->
+           <section class="page" id="alarm">
+    <div class="tool-card">
+        <h2>Alarm Clock 🔔</h2>
+        <p>Set your alarm and never miss an important moment!</p>
+
+        <div class="alarm-controls">
+            <input type="time" id="alarmTime">
+            <button id="setAlarmBtn">Set Alarm</button>
+            <button id="stopAlarmBtn">Stop Alarm</button>
+        </div>
+
+        <p id="alarmMessage">No alarm set.</p>
+    </div>
+</section>
+
+
+            <!-- Timer Page -->
+    <section class="page" id="timer">
+    <div class="tool-card">
+        <h2>Countdown Timer ⌛</h2>
+        <p>Set your time and start the countdown!</p>
+
+        <div class="timer-inputs">
+            <div>
+                <label for="timerMinutes">Minutes</label>
+                <input type="number" id="timerMinutes" min="0" max="999" value="1">
+            </div>
+
+            <div>
+                <label for="timerSeconds">Seconds</label>
+                <input type="number" id="timerSeconds" min="0" max="59" value="0">
+            </div>
+        </div>
+
+        <div id="timerDisplay">01:00</div>
+
+        <div class="timer-buttons">
+            <button id="startTimerBtn">Start</button>
+            <button id="pauseTimerBtn">Pause</button>
+            <button id="resetTimerBtn">Reset</button>
+        </div>
+
+        <p id="timerMessage">Timer is ready!</p>
+    </div>
+</section>
+
+
+            <!-- Stopwatch Page -->
+          <section class="page" id="stopwatch">
+    <div class="tool-card">
+        <h2>Stopwatch ⏱</h2>
+        <p>Measure every second of your time!</p>
+
+        <div id="stopwatchDisplay">00:00:00.00</div>
+
+        <div class="stopwatch-buttons">
+            <button id="startStopwatch">Start</button>
+            <button id="pauseStopwatch">Pause</button>
+            <button id="resetStopwatch">Reset</button>
+            <button id="lapStopwatch">Lap</button>
+        </div>
+
+        <div id="lapList"></div>
+    </div>
+</section>
+
+
+            <!-- World Clock Page -->
+    <section class="page" id="worldclock">
+    <div class="tool-card world-clock-card">
+        <h2>World Clock 🌍</h2>
+        <p>Explore current times around the world!</p>
+
+        <div class="world-clock-grid">
+
+            <div class="world-time-box">
+                <h3>🇵🇰 Pakistan</h3>
+                <p>Islamabad</p>
+                <div class="world-time" data-timezone="Asia/Karachi">00:00:00</div>
+            </div>
+
+            <div class="world-time-box">
+                <h3>🇬🇧 London</h3>
+                <p>United Kingdom</p>
+                <div class="world-time" data-timezone="Europe/London">00:00:00</div>
+            </div>
+
+            <div class="world-time-box">
+                <h3>🇺🇸 New York</h3>
+                <p>United States</p>
+                <div class="world-time" data-timezone="America/New_York">00:00:00</div>
+            </div>
+
+            <div class="world-time-box">
+                <h3>🇦🇪 Dubai</h3>
+                <p>United Arab Emirates</p>
+                <div class="world-time" data-timezone="Asia/Dubai">00:00:00</div>
+            </div>
+
+            <div class="world-time-box">
+                <h3>🇸🇦 Saudi Arabia</h3>
+                <p>Riyadh</p>
+                <div class="world-time" data-timezone="Asia/Riyadh">00:00:00</div>
+            </div>
+
+            <div class="world-time-box">
+                <h3>🇯🇵 Tokyo</h3>
+                <p>Japan</p>
+                <div class="world-time" data-timezone="Asia/Tokyo">00:00:00</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+            <!-- Calendar Page -->
+          <section class="page" id="calendar">
+    <div class="tool-card calendar-card">
+
+        <h2>My Calendar 📅</h2>
+        <p>Organize your days and explore the dates.</p>
+
+        <div class="calendar-header">
+            <button id="prevMonth">❮</button>
+            <h3 id="monthYear"></h3>
+            <button id="nextMonth">❯</button>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+
+            <div class="calendar-day">Mon</div>
+            <div class="calendar-day">Tue</div>
+            <div class="calendar-day">Wed</div>
+            <div class="calendar-day">Thu</div>
+            <div class="calendar-day">Fri</div>
+            <div class="calendar-day">Sat</div>
+            <div class="calendar-day">Sun</div>
+
+        </div>
+
+    </div>
+</section>
+
+
+            <!-- Settings Page -->
+          <section class="page" id="settings">
+    <div class="tool-card settings-card">
+
+        <h2>Settings ⚙️</h2>
+        <p>Customize your ClockVerse experience.</p>
+
+        <div class="setting-option">
+            <div>
+                <h3>Appearance 🎨</h3>
+                <p>Choose your preferred theme.</p>
+            </div>
+
+            <select id="themeSelect">
+                <option value="dark">Dark Mode</option>
+                <option value="light">Light Mode</option>
+            </select>
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <h3>Clock Format 🕒</h3>
+                <p>Choose how time is displayed.</p>
+            </div>
+
+            <select id="clockFormat">
+                <option value="12">12 Hour</option>
+                <option value="24">24 Hour</option>
+            </select>
+        </div>
+
+        <div class="setting-option">
+            <div>
+                <h3>Sound Settings 🔊</h3>
+                <p>Turn website sounds on or off.</p>
+            </div>
+
+            <select id="soundSetting">
+                <option value="on">Sound On</option>
+                <option value="off">Sound Off</option>
+            </select>
+        </div>
+
+        <p id="settingsMessage"></p>
+
+    </div>
+</section>
+
+
+            <!-- About Us Page -->
+            <section class="page" id="about">
+                <h2>About ClockVerse 💜</h2>
+
+                <p>Your Time, Your Space.</p>
+
+                <p>
+                    ClockVerse is a digital clock website
+                    designed to make time management simple
+                    and beautiful.
+                </p>
+
+                <h3>Developed By</h3>
+
+                <p>Ensha Faisal</p>
+                <p>Muhammad Salman</p>
+
+                <h3>Technologies Used</h3>
+
+                <p>HTML, CSS and JavaScript</p>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+                Made with ♡ by ENSHA FAISAL & MUHAMMAD SALMAN
+                <br>
+                ClockVerse — Your Time, Your Space. ♡
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
